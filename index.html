@@ -686,7 +686,7 @@
         : '😸 Estás cerca del límite, pero aún a tiempo. <strong style="color:#ff9f00">¡Con un poco de esfuerzo diario lo logramos juntos! 🔥</strong>';
       motivEl.innerHTML =
         '<div style="text-align:center;padding:16px;animation:fadeIn .5s ease">' +
-        '<div style="font-size:4rem;animation:bounce 1s ease infinite alternate">🐱</div>' +
+        '<div style="font-size:4rem;animation:bounce 1s ease infinite alternate">💪</div>' +
         '<div style="font-size:1.1rem;margin-top:10px;line-height:1.6">' + msg + '</div>' +
         '<button onclick="goToWorkout()" ' +
         'style="margin-top:14px;background:linear-gradient(135deg,#7000ff,#ff003c);color:#fff;border:none;padding:10px 24px;border-radius:25px;cursor:pointer;font-family:Rajdhani,sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.06em">🏋️ Crear mi plan ahora</button>' +
@@ -720,46 +720,40 @@
 
   /* ── Entrenamiento ── */
 
-  // Imágenes públicas de ejercicios (Wikimedia Commons)
+  // Imagenes publicas de ejercicios
   var EX_DATA = {
-    // chest
-    'Press banca plano':       {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Bench_press_2.jpg/320px-Bench_press_2.jpg', desc:'Acostado, barra al pecho, empuja hacia arriba.'},
-    'Press inclinado con barra':{img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Incline_bench_press.jpg/320px-Incline_bench_press.jpg', desc:'Banco inclinado 45°, barra desde la clavícula.'},
-    'Aperturas con mancuernas':{img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Dumbbell_fly.jpg/320px-Dumbbell_fly.jpg', desc:'Brazos abiertos, baja controlado y sube en arco.'},
-    'Cruce de poleas':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cable_fly.jpg/320px-Cable_fly.jpg', desc:'Junta las manos al frente, contrae el pecho.'},
-    'Fondos en paralelas':     {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Dips_on_parallel_bars.jpg/320px-Dips_on_parallel_bars.jpg', desc:'Baja hasta 90° en codos, sube sin bloquear.'},
-    'Flexiones normales':      {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Cuerpo recto, baja el pecho al suelo y sube.'},
-    'Flexiones inclinadas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Manos elevadas, trabaja la parte baja del pecho.'},
-    'Flexiones declinadas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Pies elevados, trabaja la parte alta del pecho.'},
-    'Flexiones diamante':      {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Manos en triángulo bajo el pecho, tríceps y pecho.'},
-    'Press con mancuernas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Dumbbell_fly.jpg/320px-Dumbbell_fly.jpg', desc:'Igual que press banca pero con mancuernas.'},
-    // back
-    'Jalón al pecho':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Lat_pulldown.jpg/320px-Lat_pulldown.jpg', desc:'Agarre ancho, jala la barra al pecho.'},
-    'Remo con barra':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bent_over_row.jpg/320px-Bent_over_row.jpg', desc:'Torso inclinado, jala la barra al abdomen.'},
-    'Peso muerto':             {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Deadlift.jpg/320px-Deadlift.jpg', desc:'Espalda recta, levanta la barra desde el suelo.'},
-    'Superman':                {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Superman_exercise.jpg/320px-Superman_exercise.jpg', desc:'Boca abajo, levanta brazos y piernas al mismo tiempo.'},
-    'Remo a una mano':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bent_over_row.jpg/320px-Bent_over_row.jpg', desc:'Apoya una mano en el banco, jala la mancuerna.'},
-    // legs
-    'Sentadilla con barra':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Squats.jpg/320px-Squats.jpg', desc:'Pies al ancho de hombros, baja hasta 90° y sube.'},
-    'Sentadilla libre':        {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Squats.jpg/320px-Squats.jpg', desc:'Sin peso, baja controlado manteniendo la espalda recta.'},
-    'Zancadas':                {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Lunge.jpg/320px-Lunge.jpg', desc:'Un paso adelante, baja la rodilla trasera al suelo.'},
-    'Puente de glúteos':       {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Glute_bridge.jpg/320px-Glute_bridge.jpg', desc:'Acostado, levanta las caderas apretando los glúteos.'},
-    'Sentadilla sumo':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Squats.jpg/320px-Squats.jpg', desc:'Pies muy abiertos y puntas afuera, trabaja aductores.'},
-    // shoulders
-    'Press militar':           {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Overhead_press.jpg/320px-Overhead_press.jpg', desc:'De pie, empuja la barra desde los hombros hacia arriba.'},
-    'Press Arnold':            {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Overhead_press.jpg/320px-Overhead_press.jpg', desc:'Mancuernas frente al pecho, gira y empuja hacia arriba.'},
-    'Elevaciones laterales':   {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lateral_raise.jpg/320px-Lateral_raise.jpg', desc:'Brazos al lado, sube las mancuernas hasta la altura del hombro.'},
-    // arms
-    'Curl con barra':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Barbell_curl.jpg/320px-Barbell_curl.jpg', desc:'Codos pegados, dobla los brazos hacia arriba.'},
-    'Curl alternado':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Barbell_curl.jpg/320px-Barbell_curl.jpg', desc:'Un brazo a la vez, contrae el bíceps al subir.'},
-    'Curl martillo':           {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Barbell_curl.jpg/320px-Barbell_curl.jpg', desc:'Agarre neutro (pulgar arriba), trabaja braquial.'},
-    'Extensión tríceps polea': {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Triceps_pushdown.jpg/320px-Triceps_pushdown.jpg', desc:'Codos fijos, empuja la cuerda hacia abajo.'},
-    'Fondos en banco':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Dips_on_parallel_bars.jpg/320px-Dips_on_parallel_bars.jpg', desc:'Manos en el banco detrás, baja y sube con los tríceps.'},
-    // core
-    'Plancha':                 {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Plank_pose.jpg/320px-Plank_pose.jpg', desc:'Cuerpo recto apoyado en codos, aguanta el tiempo.'},
-    'Crunch':                  {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Crunch_abdominal_exercise.jpg/320px-Crunch_abdominal_exercise.jpg', desc:'Acostado, sube solo los hombros contrayendo el abdomen.'},
-    'Elevación de piernas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Crunch_abdominal_exercise.jpg/320px-Crunch_abdominal_exercise.jpg', desc:'Acostado, sube las piernas rectas hasta 90°.'},
-    'Mountain climbers':       {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Plank_pose.jpg/320px-Plank_pose.jpg', desc:'En plancha, alterna las rodillas al pecho rápido.'}
+    'Press banca plano':        {img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=320&h=200&fit=crop', desc:'Acostado, barra al pecho, empuja hacia arriba.'},
+    'Press inclinado con barra':{img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=320&h=200&fit=crop', desc:'Banco inclinado 45 grados, barra desde la clavicula.'},
+    'Aperturas con mancuernas': {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Brazos abiertos, baja controlado y sube en arco.'},
+    'Cruce de poleas':          {img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=320&h=200&fit=crop', desc:'Junta las manos al frente, contrae el pecho.'},
+    'Fondos en paralelas':      {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'Baja hasta 90 grados en codos, sube sin bloquear.'},
+    'Flexiones normales':       {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'Cuerpo recto, baja el pecho al suelo y sube.'},
+    'Flexiones inclinadas':     {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'Manos elevadas, trabaja la parte baja del pecho.'},
+    'Flexiones declinadas':     {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'Pies elevados, trabaja la parte alta del pecho.'},
+    'Flexiones diamante':       {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'Manos en triangulo bajo el pecho, triceps y pecho.'},
+    'Press con mancuernas':     {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Igual que press banca pero con mancuernas.'},
+    'Jalón al pecho':           {img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=320&h=200&fit=crop', desc:'Agarre ancho, jala la barra al pecho.'},
+    'Remo con barra':           {img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=320&h=200&fit=crop', desc:'Torso inclinado, jala la barra al abdomen.'},
+    'Peso muerto':              {img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=320&h=200&fit=crop', desc:'Espalda recta, levanta la barra desde el suelo.'},
+    'Superman':                 {img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=320&h=200&fit=crop', desc:'Boca abajo, levanta brazos y piernas al mismo tiempo.'},
+    'Remo a una mano':          {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Apoya una mano en el banco, jala la mancuerna.'},
+    'Sentadilla con barra':     {img:'https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=320&h=200&fit=crop', desc:'Pies al ancho de hombros, baja hasta 90 grados y sube.'},
+    'Sentadilla libre':         {img:'https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=320&h=200&fit=crop', desc:'Sin peso, baja controlado manteniendo la espalda recta.'},
+    'Zancadas':                 {img:'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=320&h=200&fit=crop', desc:'Un paso adelante, baja la rodilla trasera al suelo.'},
+    'Puente de glúteos':        {img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=320&h=200&fit=crop', desc:'Acostado, levanta las caderas apretando los gluteos.'},
+    'Sentadilla sumo':          {img:'https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=320&h=200&fit=crop', desc:'Pies muy abiertos y puntas afuera, trabaja aductores.'},
+    'Press militar':            {img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=320&h=200&fit=crop', desc:'De pie, empuja la barra desde los hombros hacia arriba.'},
+    'Press Arnold':             {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Mancuernas frente al pecho, gira y empuja hacia arriba.'},
+    'Elevaciones laterales':    {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Brazos al lado, sube las mancuernas hasta la altura del hombro.'},
+    'Curl con barra':           {img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=320&h=200&fit=crop', desc:'Codos pegados, dobla los brazos hacia arriba.'},
+    'Curl alternado':           {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Un brazo a la vez, contrae el biceps al subir.'},
+    'Curl martillo':            {img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=320&h=200&fit=crop', desc:'Agarre neutro (pulgar arriba), trabaja braquial.'},
+    'Extensión tríceps polea':  {img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=320&h=200&fit=crop', desc:'Codos fijos, empuja la cuerda hacia abajo.'},
+    'Fondos en banco':          {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'Manos en el banco detras, baja y sube con los triceps.'},
+    'Plancha':                  {img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=320&h=200&fit=crop', desc:'Cuerpo recto apoyado en codos, aguanta el tiempo.'},
+    'Crunch':                   {img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=320&h=200&fit=crop', desc:'Acostado, sube solo los hombros contrayendo el abdomen.'},
+    'Elevación de piernas':     {img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=320&h=200&fit=crop', desc:'Acostado, sube las piernas rectas hasta 90 grados.'},
+    'Mountain climbers':        {img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=320&h=200&fit=crop', desc:'En plancha, alterna las rodillas al pecho rapido.'}
   };
 
   // Estiramientos previos por grupo muscular
