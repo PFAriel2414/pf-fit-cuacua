@@ -855,13 +855,13 @@
     var planByDay = {}; // guardamos el plan de cada día
     var grid = '';
     for (var i = 0; i < 7; i++) {
-      var d = splitDays[i] || 'Descanso 😴';
+      var d = splitDays[i] || 'Descanso';
       var isRest = !splitDays[i];
       var cls = isRest ? 'day-box day-rest' : 'day-box';
       grid += '<div class="' + cls + '" ' + (!isRest ? 'onclick="showDay(' + i + ')" style="cursor:pointer;transition:transform .2s"' : '') + '>' +
         '<div class="day-name">' + DAYS7[i] + '</div>' +
         '<div class="day-muscle">' + d + '</div>' +
-        (!isRest ? '<div style="font-size:.65rem;color:var(--neon3);margin-top:4px">👆 ver plan</div>' : '') +
+        (!isRest ? '<div style="font-size:.65rem;color:var(--neon3);margin-top:4px">ver plan</div>' : '') +
         '</div>';
     }
     document.getElementById('weekGrid').innerHTML = grid;
@@ -919,7 +919,7 @@
         p.stretch + '</div>' +
         '<div style="font-size:.78rem;color:' + p.color + ';font-weight:700;letter-spacing:.08em;margin:14px 0 4px">💪 EJERCICIOS DEL DÍA</div>' +
         p.ex +
-        '<div class="tip" style="margin-top:14px"><strong>Descanso:</strong> ' + rest + ' entre series · Calienta 5 min antes · Estira 5 min al final.</div>' +
+        '<div class="tip" style="margin-top:14px"><strong>Descanso:</strong> ' + rest + ' entre series. Calienta 5 min antes. Estira 5 min al final.</div>' +
         '</div>';
       var panel = document.getElementById('dayPanel');
       panel.innerHTML = html;
