@@ -720,42 +720,102 @@
 
   /* ── Entrenamiento ── */
 
-  // GIFs animados de ejercicios reales con musculo objetivo
-  // Fuente: github.com/plataformafitness/exercises-library (CC libre)
-  var EX_DATA = {
-    'Press banca plano':        {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0025-EIeI8Vf.gif', muscle:'Pectoral mayor, Triceps, Deltoides anterior', desc:'Acostado, barra al pecho, empuja hacia arriba.'},
-    'Press inclinado con barra':{img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0028-QjsaFXg.gif', muscle:'Pectoral clavicular, Triceps', desc:'Banco inclinado 45 grados, barra desde la clavicula.'},
-    'Aperturas con mancuernas': {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0304-TjA3V4H.gif', muscle:'Pectoral mayor, Deltoides anterior', desc:'Brazos abiertos, baja controlado y sube en arco.'},
-    'Cruce de poleas':          {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0137-cExkxFT.gif', muscle:'Pectoral mayor, Deltoides anterior', desc:'Junta las manos al frente, contrae el pecho.'},
-    'Fondos en paralelas':      {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0183-RnLivGf.gif', muscle:'Pectoral, Triceps, Deltoides', desc:'Baja hasta 90 grados en codos, sube sin bloquear.'},
-    'Flexiones normales':       {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0344-nSECVgL.gif', muscle:'Pectoral, Triceps, Core', desc:'Cuerpo recto, baja el pecho al suelo y sube.'},
-    'Flexiones inclinadas':     {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0344-nSECVgL.gif', muscle:'Pectoral inferior, Triceps', desc:'Manos elevadas, trabaja la parte baja del pecho.'},
-    'Flexiones declinadas':     {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0344-nSECVgL.gif', muscle:'Pectoral superior, Triceps, Deltoides', desc:'Pies elevados, trabaja la parte alta del pecho.'},
-    'Flexiones diamante':       {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0344-nSECVgL.gif', muscle:'Triceps, Pectoral interior', desc:'Manos en triangulo bajo el pecho.'},
-    'Press con mancuernas':     {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0304-TjA3V4H.gif', muscle:'Pectoral mayor, Triceps, Deltoides', desc:'Igual que press banca pero con mancuernas.'},
-    'Jalón al pecho':           {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0399-mcPcPEh.gif', muscle:'Dorsal ancho, Biceps, Romboides', desc:'Agarre ancho, jala la barra al pecho.'},
-    'Remo con barra':           {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0063-tOLiKDh.gif', muscle:'Dorsal ancho, Trapecio, Romboides, Biceps', desc:'Torso inclinado, jala la barra al abdomen.'},
-    'Peso muerto':              {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0032-ila4NZS.gif', muscle:'Isquiotibiales, Gluteos, Erector espinal, Trapecios', desc:'Espalda recta, levanta la barra desde el suelo.'},
-    'Superman':                 {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0574-QOvOtAX.gif', muscle:'Erector espinal, Gluteos, Isquiotibiales', desc:'Boca abajo, levanta brazos y piernas al mismo tiempo.'},
-    'Remo a una mano':          {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0294-NbVPDMW.gif', muscle:'Dorsal ancho, Romboides, Biceps', desc:'Apoya una mano en el banco, jala la mancuerna.'},
-    'Sentadilla con barra':     {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0043-qXTaZnJ.gif', muscle:'Cuadriceps, Gluteos, Isquiotibiales, Core', desc:'Pies al ancho de hombros, baja hasta 90 grados y sube.'},
-    'Sentadilla libre':         {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0043-qXTaZnJ.gif', muscle:'Cuadriceps, Gluteos, Isquiotibiales', desc:'Sin peso, baja controlado manteniendo la espalda recta.'},
-    'Zancadas':                 {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0401-vqkYXCH.gif', muscle:'Cuadriceps, Gluteos, Isquiotibiales', desc:'Un paso adelante, baja la rodilla trasera al suelo.'},
-    'Puente de glúteos':        {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0537-EjcPaOw.gif', muscle:'Gluteo mayor, Isquiotibiales, Core', desc:'Acostado, levanta las caderas apretando los gluteos.'},
-    'Sentadilla sumo':          {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0043-qXTaZnJ.gif', muscle:'Aductores, Cuadriceps, Gluteos', desc:'Pies muy abiertos y puntas afuera, trabaja aductores.'},
-    'Press militar':            {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0068-iGBkMhj.gif', muscle:'Deltoides, Triceps, Trapecio superior', desc:'De pie, empuja la barra desde los hombros hacia arriba.'},
-    'Press Arnold':             {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0334-DsgkuIt.gif', muscle:'Deltoides completo, Triceps', desc:'Mancuernas frente al pecho, gira y empuja hacia arriba.'},
-    'Elevaciones laterales':    {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0334-DsgkuIt.gif', muscle:'Deltoides medio, Trapecio', desc:'Brazos al lado, sube las mancuernas hasta la altura del hombro.'},
-    'Curl con barra':           {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0122-bqNiCfT.gif', muscle:'Biceps braquial, Braquial', desc:'Codos pegados, dobla los brazos hacia arriba.'},
-    'Curl alternado':           {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0294-NbVPDMW.gif', muscle:'Biceps braquial, Braquial', desc:'Un brazo a la vez, contrae el biceps al subir.'},
-    'Curl martillo':            {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0294-NbVPDMW.gif', muscle:'Braquial, Braquiorradial, Biceps', desc:'Agarre neutro (pulgar arriba), trabaja braquial.'},
-    'Extensión tríceps polea':  {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0170-YCGhHmC.gif', muscle:'Triceps braquial (3 cabezas)', desc:'Codos fijos, empuja la cuerda hacia abajo.'},
-    'Fondos en banco':          {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0183-RnLivGf.gif', muscle:'Triceps, Pectoral inferior, Deltoides anterior', desc:'Manos en el banco detras, baja y sube con los triceps.'},
-    'Plancha':                  {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0366-pMBbfXX.gif', muscle:'Core completo, Transverso abdominal, Gluteos', desc:'Cuerpo recto apoyado en codos, aguanta el tiempo.'},
-    'Crunch':                   {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0138-UhBYvQr.gif', muscle:'Recto abdominal, Oblicuos', desc:'Acostado, sube solo los hombros contrayendo el abdomen.'},
-    'Elevación de piernas':     {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0138-UhBYvQr.gif', muscle:'Recto abdominal inferior, Flexores de cadera', desc:'Acostado, sube las piernas rectas hasta 90 grados.'},
-    'Mountain climbers':        {img:'https://github.com/plataformafitness/exercises-library/raw/main/videos/0366-pMBbfXX.gif', muscle:'Core, Hombros, Cuadriceps, Cardio', desc:'En plancha, alterna las rodillas al pecho rapido.'}
+  // Imagenes de diagrama muscular - una imagen por grupo muscular, estatica y confiable
+  var MUSCLE_IMG = {
+    chest:     'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Pectoralis_major.png/240px-Pectoralis_major.png',
+    back:      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Latissimus_dorsi.png/240px-Latissimus_dorsi.png',
+    legs:      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Quadriceps_femoris.png/240px-Quadriceps_femoris.png',
+    shoulders: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Deltoid_muscle.png/240px-Deltoid_muscle.png',
+    arms:      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Biceps_brachii.png/240px-Biceps_brachii.png',
+    core:      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Rectus_abdominis.png/240px-Rectus_abdominis.png'
   };
+
+  var MUSCLE_NAME = {
+    chest:     'Pectoral mayor, Triceps, Deltoides anterior',
+    back:      'Dorsal ancho, Trapecio, Romboides, Biceps',
+    legs:      'Cuadriceps, Gluteos, Isquiotibiales',
+    shoulders: 'Deltoides, Triceps, Trapecio superior',
+    arms:      'Biceps, Triceps, Braquial',
+    core:      'Recto abdominal, Oblicuos, Core'
+  };
+
+  var MUSCLE_SPEC = {
+    'Press banca plano':        'Pectoral mayor, Triceps, Deltoides anterior',
+    'Press inclinado con barra':'Pectoral clavicular, Triceps',
+    'Aperturas con mancuernas': 'Pectoral mayor, Deltoides anterior',
+    'Cruce de poleas':          'Pectoral mayor, Deltoides anterior',
+    'Fondos en paralelas':      'Pectoral, Triceps, Deltoides',
+    'Flexiones normales':       'Pectoral, Triceps, Core',
+    'Flexiones inclinadas':     'Pectoral inferior, Triceps',
+    'Flexiones declinadas':     'Pectoral superior, Triceps, Deltoides',
+    'Flexiones diamante':       'Triceps, Pectoral interior',
+    'Press con mancuernas':     'Pectoral mayor, Triceps, Deltoides',
+    'Jalón al pecho':           'Dorsal ancho, Biceps, Romboides',
+    'Remo con barra':           'Dorsal ancho, Trapecio, Romboides, Biceps',
+    'Peso muerto':              'Isquiotibiales, Gluteos, Erector espinal',
+    'Superman':                 'Erector espinal, Gluteos, Isquiotibiales',
+    'Remo a una mano':          'Dorsal ancho, Romboides, Biceps',
+    'Sentadilla con barra':     'Cuadriceps, Gluteos, Isquiotibiales, Core',
+    'Sentadilla libre':         'Cuadriceps, Gluteos, Isquiotibiales',
+    'Zancadas':                 'Cuadriceps, Gluteos, Isquiotibiales',
+    'Puente de glúteos':        'Gluteo mayor, Isquiotibiales, Core',
+    'Sentadilla sumo':          'Aductores, Cuadriceps, Gluteos',
+    'Press militar':            'Deltoides, Triceps, Trapecio superior',
+    'Press Arnold':             'Deltoides completo, Triceps',
+    'Elevaciones laterales':    'Deltoides medio, Trapecio',
+    'Curl con barra':           'Biceps braquial, Braquial',
+    'Curl alternado':           'Biceps braquial, Braquial',
+    'Curl martillo':            'Braquial, Braquiorradial, Biceps',
+    'Extension triceps polea':  'Triceps braquial (3 cabezas)',
+    'Extensión tríceps polea':  'Triceps braquial (3 cabezas)',
+    'Fondos en banco':          'Triceps, Pectoral inferior, Deltoides anterior',
+    'Plancha':                  'Core completo, Transverso abdominal, Gluteos',
+    'Crunch':                   'Recto abdominal, Oblicuos',
+    'Elevación de piernas':     'Recto abdominal inferior, Flexores de cadera',
+    'Mountain climbers':        'Core, Hombros, Cuadriceps, Cardio'
+  };
+
+  // Funcion que devuelve la imagen del musculo para un ejercicio dado su grupo
+  function getExInfo(exName, muscleGroup) {
+    var imgUrl = MUSCLE_IMG[muscleGroup] || MUSCLE_IMG.core;
+    var muscDesc = MUSCLE_SPEC[exName] || MUSCLE_NAME[muscleGroup] || muscleGroup;
+    var howTo = {
+      'Press banca plano':        'Acostado, barra al pecho, empuja hacia arriba.',
+      'Press inclinado con barra':'Banco inclinado 45 grados, barra desde la clavicula.',
+      'Aperturas con mancuernas': 'Brazos abiertos, baja controlado y sube en arco.',
+      'Cruce de poleas':          'Junta las manos al frente, contrae el pecho.',
+      'Fondos en paralelas':      'Baja hasta 90 grados en codos, sube sin bloquear.',
+      'Flexiones normales':       'Cuerpo recto, baja el pecho al suelo y sube.',
+      'Flexiones inclinadas':     'Manos elevadas, trabaja la parte baja del pecho.',
+      'Flexiones declinadas':     'Pies elevados, trabaja la parte alta del pecho.',
+      'Flexiones diamante':       'Manos en triangulo bajo el pecho.',
+      'Press con mancuernas':     'Igual que press banca pero con mancuernas.',
+      'Jalón al pecho':           'Agarre ancho, jala la barra al pecho.',
+      'Remo con barra':           'Torso inclinado, jala la barra al abdomen.',
+      'Peso muerto':              'Espalda recta, levanta la barra desde el suelo.',
+      'Superman':                 'Boca abajo, levanta brazos y piernas al mismo tiempo.',
+      'Remo a una mano':          'Apoya una mano en el banco, jala la mancuerna.',
+      'Sentadilla con barra':     'Pies al ancho de hombros, baja hasta 90 grados y sube.',
+      'Sentadilla libre':         'Sin peso, baja controlado manteniendo la espalda recta.',
+      'Zancadas':                 'Un paso adelante, baja la rodilla trasera al suelo.',
+      'Puente de glúteos':        'Acostado, levanta las caderas apretando los gluteos.',
+      'Sentadilla sumo':          'Pies muy abiertos y puntas afuera, trabaja aductores.',
+      'Press militar':            'De pie, empuja la barra desde los hombros hacia arriba.',
+      'Press Arnold':             'Mancuernas frente al pecho, gira y empuja hacia arriba.',
+      'Elevaciones laterales':    'Brazos al lado, sube las mancuernas hasta el hombro.',
+      'Curl con barra':           'Codos pegados, dobla los brazos hacia arriba.',
+      'Curl alternado':           'Un brazo a la vez, contrae el biceps al subir.',
+      'Curl martillo':            'Agarre neutro (pulgar arriba), trabaja braquial.',
+      'Extension triceps polea':  'Codos fijos, empuja la cuerda hacia abajo.',
+      'Extensión tríceps polea':  'Codos fijos, empuja la cuerda hacia abajo.',
+      'Fondos en banco':          'Manos en el banco detras, baja y sube con los triceps.',
+      'Plancha':                  'Cuerpo recto apoyado en codos, aguanta el tiempo.',
+      'Crunch':                   'Acostado, sube solo los hombros contrayendo el abdomen.',
+      'Elevación de piernas':     'Acostado, sube las piernas rectas hasta 90 grados.',
+      'Mountain climbers':        'En plancha, alterna las rodillas al pecho rapido.'
+    }[exName] || 'Realiza el movimiento de forma controlada.';
+    return { img: imgUrl, muscle: muscDesc, desc: howTo };
+  }
 
   // Estiramientos previos por grupo muscular
   var STRETCH = {
@@ -880,7 +940,7 @@
       muscles.forEach(function(m) {
         var exList = (EX[equip]&&EX[equip][m]) ? EX[equip][m] : EX.gym[m];
         exList.slice(0, n).forEach(function(exName) {
-          var info = EX_DATA[exName] || {img:'', desc:'Realiza el movimiento de forma controlada.'};
+          var info = getExInfo(exName, m);
           exHtml += '<div style="background:#0d0d22;border-radius:12px;overflow:hidden;border:1px solid #ffffff0d">';
           exHtml += '<div style="width:100%;height:130px;background:#07070f;display:flex;align-items:center;justify-content:center;overflow:hidden">' +
             (info.img ? '<img src="' + info.img + '" alt="' + exName + '" style="width:100%;height:100%;object-fit:cover;opacity:.85" onerror="this.parentElement.innerHTML=\'<span style=\\\"font-size:3rem\\\">🏋️</span>\'">' : '<span style="font-size:3rem">🏋️</span>') +
