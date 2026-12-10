@@ -700,32 +700,83 @@
   }
 
   /* ── Entrenamiento ── */
-  var EX = {
-    gym: {
-      chest:['Press banca plano','Press inclinado con barra','Aperturas con mancuernas','Cruce de poleas','Fondos en paralelas'],
-      back: ['Jalón al pecho','Remo con barra','Peso muerto','Remo en polea','Pullover con mancuerna'],
-      legs: ['Sentadilla con barra','Prensa de piernas','Extensión cuádriceps','Curl femoral','Pantorrillas de pie'],
-      shoulders:['Press militar','Elevaciones laterales','Vuelos posteriores','Press Arnold','Encogimientos'],
-      arms: ['Curl con barra','Extensión tríceps polea','Curl martillo','Fondos en banco','Curl concentrado'],
-      core: ['Plancha','Crunch en polea','Elevación de piernas','Rueda abdominal','Crunch oblicuo']
-    },
-    home: {
-      chest:['Flexiones normales','Flexiones inclinadas','Flexiones declinadas','Flexiones diamante','Fondos entre sillas'],
-      back: ['Superman','Remo invertido (mesa)','Buenos días','Hiperextensión en suelo','Remo con banda'],
-      legs: ['Sentadilla libre','Zancadas','Sentadilla sumo','Puente de glúteos','Sentadilla búlgara'],
-      shoulders:['Pino asistido','Elevaciones (botellas)','Círculos de brazos','Press con botellas','Encogimientos'],
-      arms: ['Curl con botellas','Extensión de tríceps','Flexiones diamante','Dips en silla','Curl martillo'],
-      core: ['Plancha','Mountain climbers','Crunch','Tijeras','Crunch bicicleta']
-    },
-    dumbbells: {
-      chest:['Press con mancuernas','Aperturas','Press inclinado','Pullover','Flexiones con mancuernas'],
-      back: ['Remo a una mano','Remo bilateral','Buenos días','Superman','Peso muerto rumano'],
-      legs: ['Sentadilla con mancuernas','Zancadas','Puente de glúteos','Sentadilla sumo','PDM rumano'],
-      shoulders:['Press Arnold','Elevaciones laterales','Vuelos posteriores','Encogimientos','Upright row'],
-      arms: ['Curl alternado','Extensión tríceps','Martillo','21s','Curl concentrado'],
-      core: ['Plancha','Crunch con mancuerna','Elevación piernas','Crunch oblicuo','Tijeras']
-    }
+
+  // Imágenes públicas de ejercicios (Wikimedia Commons)
+  var EX_DATA = {
+    // chest
+    'Press banca plano':       {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Bench_press_2.jpg/320px-Bench_press_2.jpg', desc:'Acostado, barra al pecho, empuja hacia arriba.'},
+    'Press inclinado con barra':{img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Incline_bench_press.jpg/320px-Incline_bench_press.jpg', desc:'Banco inclinado 45°, barra desde la clavícula.'},
+    'Aperturas con mancuernas':{img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Dumbbell_fly.jpg/320px-Dumbbell_fly.jpg', desc:'Brazos abiertos, baja controlado y sube en arco.'},
+    'Cruce de poleas':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cable_fly.jpg/320px-Cable_fly.jpg', desc:'Junta las manos al frente, contrae el pecho.'},
+    'Fondos en paralelas':     {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Dips_on_parallel_bars.jpg/320px-Dips_on_parallel_bars.jpg', desc:'Baja hasta 90° en codos, sube sin bloquear.'},
+    'Flexiones normales':      {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Cuerpo recto, baja el pecho al suelo y sube.'},
+    'Flexiones inclinadas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Manos elevadas, trabaja la parte baja del pecho.'},
+    'Flexiones declinadas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Pies elevados, trabaja la parte alta del pecho.'},
+    'Flexiones diamante':      {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pushup.jpg/320px-Pushup.jpg', desc:'Manos en triángulo bajo el pecho, tríceps y pecho.'},
+    'Press con mancuernas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Dumbbell_fly.jpg/320px-Dumbbell_fly.jpg', desc:'Igual que press banca pero con mancuernas.'},
+    // back
+    'Jalón al pecho':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Lat_pulldown.jpg/320px-Lat_pulldown.jpg', desc:'Agarre ancho, jala la barra al pecho.'},
+    'Remo con barra':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bent_over_row.jpg/320px-Bent_over_row.jpg', desc:'Torso inclinado, jala la barra al abdomen.'},
+    'Peso muerto':             {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Deadlift.jpg/320px-Deadlift.jpg', desc:'Espalda recta, levanta la barra desde el suelo.'},
+    'Superman':                {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Superman_exercise.jpg/320px-Superman_exercise.jpg', desc:'Boca abajo, levanta brazos y piernas al mismo tiempo.'},
+    'Remo a una mano':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bent_over_row.jpg/320px-Bent_over_row.jpg', desc:'Apoya una mano en el banco, jala la mancuerna.'},
+    // legs
+    'Sentadilla con barra':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Squats.jpg/320px-Squats.jpg', desc:'Pies al ancho de hombros, baja hasta 90° y sube.'},
+    'Sentadilla libre':        {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Squats.jpg/320px-Squats.jpg', desc:'Sin peso, baja controlado manteniendo la espalda recta.'},
+    'Zancadas':                {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Lunge.jpg/320px-Lunge.jpg', desc:'Un paso adelante, baja la rodilla trasera al suelo.'},
+    'Puente de glúteos':       {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Glute_bridge.jpg/320px-Glute_bridge.jpg', desc:'Acostado, levanta las caderas apretando los glúteos.'},
+    'Sentadilla sumo':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Squats.jpg/320px-Squats.jpg', desc:'Pies muy abiertos y puntas afuera, trabaja aductores.'},
+    // shoulders
+    'Press militar':           {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Overhead_press.jpg/320px-Overhead_press.jpg', desc:'De pie, empuja la barra desde los hombros hacia arriba.'},
+    'Press Arnold':            {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Overhead_press.jpg/320px-Overhead_press.jpg', desc:'Mancuernas frente al pecho, gira y empuja hacia arriba.'},
+    'Elevaciones laterales':   {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lateral_raise.jpg/320px-Lateral_raise.jpg', desc:'Brazos al lado, sube las mancuernas hasta la altura del hombro.'},
+    // arms
+    'Curl con barra':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Barbell_curl.jpg/320px-Barbell_curl.jpg', desc:'Codos pegados, dobla los brazos hacia arriba.'},
+    'Curl alternado':          {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Barbell_curl.jpg/320px-Barbell_curl.jpg', desc:'Un brazo a la vez, contrae el bíceps al subir.'},
+    'Curl martillo':           {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Barbell_curl.jpg/320px-Barbell_curl.jpg', desc:'Agarre neutro (pulgar arriba), trabaja braquial.'},
+    'Extensión tríceps polea': {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Triceps_pushdown.jpg/320px-Triceps_pushdown.jpg', desc:'Codos fijos, empuja la cuerda hacia abajo.'},
+    'Fondos en banco':         {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Dips_on_parallel_bars.jpg/320px-Dips_on_parallel_bars.jpg', desc:'Manos en el banco detrás, baja y sube con los tríceps.'},
+    // core
+    'Plancha':                 {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Plank_pose.jpg/320px-Plank_pose.jpg', desc:'Cuerpo recto apoyado en codos, aguanta el tiempo.'},
+    'Crunch':                  {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Crunch_abdominal_exercise.jpg/320px-Crunch_abdominal_exercise.jpg', desc:'Acostado, sube solo los hombros contrayendo el abdomen.'},
+    'Elevación de piernas':    {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Crunch_abdominal_exercise.jpg/320px-Crunch_abdominal_exercise.jpg', desc:'Acostado, sube las piernas rectas hasta 90°.'},
+    'Mountain climbers':       {img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Plank_pose.jpg/320px-Plank_pose.jpg', desc:'En plancha, alterna las rodillas al pecho rápido.'}
   };
+
+  // Estiramientos previos por grupo muscular
+  var STRETCH = {
+    chest: [
+      '🔵 Estiramiento pectoral en puerta: apoya el antebrazo en el marco y gira el cuerpo — 30 s cada lado',
+      '🔵 Cruce de brazos por encima del pecho — 20 s cada brazo',
+      '🔵 Manos entrelazadas detrás de la espalda, abre el pecho — 30 s'
+    ],
+    back: [
+      '🟣 Estiramiento de gato-vaca: en cuatro patas, arquea y redondea la espalda — 10 reps',
+      '🟣 Abrazo de rodillas al pecho acostado — 30 s',
+      '🟣 Rotación de tronco sentado — 20 s cada lado'
+    ],
+    legs: [
+      '🟢 Estiramiento de cuádriceps de pie: toma el tobillo y jala — 30 s cada pierna',
+      '🟢 Estiramiento isquiotibial: pierna extendida, inclínate hacia adelante — 30 s',
+      '🟢 Mariposa sentado: plantas de los pies juntas, empuja las rodillas al suelo — 30 s'
+    ],
+    shoulders: [
+      '🟡 Círculos de hombros: 10 hacia adelante y 10 hacia atrás',
+      '🟡 Estiramiento cruzado: lleva el brazo al pecho y presiona con el otro — 20 s cada lado',
+      '🟡 Estiramiento de trapecio: inclina la cabeza al hombro — 20 s cada lado'
+    ],
+    arms: [
+      '🔴 Estiramiento de bíceps: brazo extendido hacia atrás, palma arriba — 20 s cada brazo',
+      '🔴 Estiramiento de tríceps: codo doblado detrás de la cabeza, empuja con la otra mano — 20 s',
+      '🔴 Rotaciones de muñeca: 10 círculos en cada dirección'
+    ],
+    core: [
+      '⚪ Cobra: acostado boca abajo, empuja el torso hacia arriba — 30 s',
+      '⚪ Estiramiento lateral de pie: brazo arriba, inclínate al lado — 20 s cada lado',
+      '⚪ Rotación de cadera de pie: círculos amplios — 10 en cada dirección'
+    ]
+  };
+
   var SPLITS = {
     3:{ loss:['Full body A','Full body B','Full body A'], gain:['Pecho+Espalda','Piernas+Hombros','Brazos+Core'], maintain:['Tren superior','Tren inferior','Full body A'] },
     4:{ loss:['Full body A','Cardio+Core','Full body B','Cardio+Core'], gain:['Pecho+Tríceps','Espalda+Bíceps','Piernas','Hombros+Core'], maintain:['Pecho+Hombros','Espalda+Brazos','Piernas','Core'] },
@@ -741,6 +792,34 @@
   };
   var DAYS7 = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 
+  // Ejercicios por equipo y músculo
+  var EX = {
+    gym: {
+      chest:['Press banca plano','Press inclinado con barra','Aperturas con mancuernas','Cruce de poleas','Fondos en paralelas'],
+      back: ['Jalón al pecho','Remo con barra','Peso muerto','Remo a una mano','Superman'],
+      legs: ['Sentadilla con barra','Zancadas','Puente de glúteos','Sentadilla sumo','Sentadilla libre'],
+      shoulders:['Press militar','Press Arnold','Elevaciones laterales','Elevaciones laterales','Press militar'],
+      arms: ['Curl con barra','Curl alternado','Curl martillo','Extensión tríceps polea','Fondos en banco'],
+      core: ['Plancha','Crunch','Elevación de piernas','Mountain climbers','Plancha']
+    },
+    home: {
+      chest:['Flexiones normales','Flexiones inclinadas','Flexiones declinadas','Flexiones diamante','Fondos en banco'],
+      back: ['Superman','Remo a una mano','Peso muerto','Jalón al pecho','Remo con barra'],
+      legs: ['Sentadilla libre','Zancadas','Puente de glúteos','Sentadilla sumo','Sentadilla libre'],
+      shoulders:['Elevaciones laterales','Press Arnold','Press militar','Elevaciones laterales','Press Arnold'],
+      arms: ['Curl alternado','Extensión tríceps polea','Curl martillo','Fondos en banco','Curl con barra'],
+      core: ['Plancha','Mountain climbers','Crunch','Elevación de piernas','Plancha']
+    },
+    dumbbells: {
+      chest:['Press con mancuernas','Aperturas con mancuernas','Press inclinado con barra','Press con mancuernas','Aperturas con mancuernas'],
+      back: ['Remo a una mano','Remo con barra','Peso muerto','Superman','Remo a una mano'],
+      legs: ['Sentadilla con barra','Zancadas','Puente de glúteos','Sentadilla sumo','Sentadilla libre'],
+      shoulders:['Press Arnold','Elevaciones laterales','Press militar','Press Arnold','Elevaciones laterales'],
+      arms: ['Curl alternado','Curl martillo','Extensión tríceps polea','Curl con barra','Fondos en banco'],
+      core: ['Plancha','Crunch','Elevación de piernas','Mountain climbers','Plancha']
+    }
+  };
+
   document.getElementById('btnWorkout').addEventListener('click', genWorkout);
 
   function genWorkout() {
@@ -751,29 +830,85 @@
     var splitDays = SPLITS[days][goal];
     var sets = level==='beg'?'3 × 12':level==='int'?'4 × 10':'5 × 6-8';
     var rest = goal==='gain'?'90-120 s':'60 s';
+    var n = level==='beg'?2:3;
 
+    // Semana visual
     var grid = '';
     for (var i = 0; i < 7; i++) {
-      var d = splitDays[i] || 'Descanso';
-      var cls = d === 'Descanso' ? 'day-box day-rest' : 'day-box';
-      grid += '<div class="' + cls + '"><div class="day-name">' + DAYS7[i] + '</div><div class="day-muscle">' + d + '</div></div>';
+      var d = splitDays[i] || 'Descanso 😴';
+      var cls = (!splitDays[i]) ? 'day-box day-rest' : 'day-box';
+      grid += '<div class="' + cls + '" onclick="scrollToDay(\'day-' + i + '\')" style="cursor:pointer">' +
+        '<div class="day-name">' + DAYS7[i] + '</div>' +
+        '<div class="day-muscle">' + d + '</div>' +
+        '</div>';
     }
     document.getElementById('weekGrid').innerHTML = grid;
 
-    var html = '<table class="plan-table"><thead><tr><th>DÍA</th><th>EJERCICIO</th><th>SERIES</th><th>DESCANSO</th><th>MÚSCULO</th></tr></thead><tbody>';
+    // Plan por día detallado
+    var html = '';
     splitDays.forEach(function(day, di) {
       var muscles = MMAP[day] || ['core'];
-      var cls = di % 2 === 0 ? 'bg' : 'by';
+      var dayColor = ['#ff003c','#7000ff','#00e5ff','#ff9f00','#00ff88'][di % 5];
+
+      // Estiramientos únicos para este día
+      var stretchSet = {};
+      muscles.forEach(function(m) { stretchSet[m] = true; });
+      var stretchHtml = '';
+      Object.keys(stretchSet).forEach(function(m) {
+        if (STRETCH[m]) {
+          stretchHtml += '<div style="margin-bottom:4px;font-size:.82rem;color:#aaaacc">' +
+            STRETCH[m].slice(0,2).map(function(s){ return '<div style="padding:3px 0;border-bottom:1px solid #ffffff08">'+s+'</div>'; }).join('') +
+            '</div>';
+        }
+      });
+
+      html += '<div id="day-' + di + '" style="background:linear-gradient(145deg,#0a0a20,#12102a);border-radius:14px;padding:20px;margin-bottom:18px;border-left:4px solid ' + dayColor + '">';
+      html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">' +
+        '<span style="background:' + dayColor + '33;border:1px solid ' + dayColor + ';color:' + dayColor + ';padding:4px 14px;border-radius:20px;font-family:Orbitron,sans-serif;font-size:.8rem;font-weight:700">' + DAYS7[di] + '</span>' +
+        '<span style="font-size:1rem;font-weight:700;color:#fff">' + day + '</span>' +
+        '</div>';
+
+      // Estiramientos
+      html += '<div style="background:#ffffff06;border-radius:10px;padding:12px 14px;margin-bottom:14px">' +
+        '<div style="font-size:.78rem;color:' + dayColor + ';font-weight:700;letter-spacing:.08em;margin-bottom:8px">🧘 CALENTAMIENTO Y ESTIRAMIENTOS PREVIOS</div>' +
+        stretchHtml + '</div>';
+
+      // Ejercicios con imagen
+      html += '<div style="font-size:.78rem;color:' + dayColor + ';font-weight:700;letter-spacing:.08em;margin-bottom:10px">💪 EJERCICIOS DEL DÍA</div>';
+      html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">';
+
       muscles.forEach(function(m) {
         var exList = (EX[equip]&&EX[equip][m]) ? EX[equip][m] : EX.gym[m];
-        exList.slice(0, level==='beg'?2:3).forEach(function(ex) {
-          html += '<tr><td><span class="badge ' + cls + '">' + day + '</span></td><td>' + ex + '</td><td>' + sets + '</td><td>' + rest + '</td><td style="color:var(--muted);font-size:.8rem">' + m + '</td></tr>';
+        exList.slice(0, n).forEach(function(exName) {
+          var info = EX_DATA[exName] || {img:'', desc:'Realiza el movimiento de forma controlada.'};
+          html += '<div style="background:#0d0d22;border-radius:12px;overflow:hidden;border:1px solid #ffffff0d">';
+          if (info.img) {
+            html += '<div style="width:100%;height:140px;overflow:hidden;background:#07070f">' +
+              '<img src="' + info.img + '" alt="' + exName + '" style="width:100%;height:100%;object-fit:cover;opacity:.85" onerror="this.parentElement.innerHTML=\'<div style=\\\"display:flex;align-items:center;justify-content:center;height:100%;color:#7777aa;font-size:2.5rem\\\">🏋️</div>\'">' +
+              '</div>';
+          }
+          html += '<div style="padding:12px">' +
+            '<div style="font-weight:700;color:#fff;font-size:.9rem;margin-bottom:4px">' + exName + '</div>' +
+            '<div style="font-size:.75rem;color:#7777aa;margin-bottom:8px">' + info.desc + '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<span style="background:' + dayColor + '22;color:' + dayColor + ';border:1px solid ' + dayColor + '55;padding:2px 10px;border-radius:10px;font-size:.75rem;font-weight:600">' + sets + '</span>' +
+            '<span style="background:#ffffff0a;color:#8888aa;padding:2px 10px;border-radius:10px;font-size:.75rem">' + rest + ' descanso</span>' +
+            '<span style="background:#ffffff0a;color:#8888aa;padding:2px 10px;border-radius:10px;font-size:.75rem">' + m + '</span>' +
+            '</div></div></div>';
         });
       });
+
+      html += '</div></div>';
     });
-    html += '</tbody></table>';
+
     document.getElementById('workoutTable').innerHTML = html;
     document.getElementById('workoutResult').style.display = 'block';
+    setTimeout(function(){ document.getElementById('workoutResult').scrollIntoView({behavior:'smooth'}); }, 100);
+  }
+
+  function scrollToDay(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
   /* ── Nutrición ── */
