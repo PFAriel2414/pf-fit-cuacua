@@ -148,6 +148,7 @@
     .tab { display: none; animation: fadeIn .3s ease; }
     .tab.active { display: block; }
     @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes bounce { from{transform:translateY(0) scale(1)} to{transform:translateY(-10px) scale(1.1)} }
 
     /* ═══ CARDS ═══ */
     .card {
@@ -445,6 +446,7 @@
         <div id="imcAdvice" style="font-size:.88rem;color:var(--muted);line-height:1.6"></div>
         <div id="imcRange" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></div>
         <div class="chips" id="imcChips"></div>
+        <div id="imcMotiv" style="display:none;background:linear-gradient(135deg,#0a001a,#1a0010);border-radius:12px;border:1px solid #ff003c44;margin-top:14px"></div>
       </div>
     </div>
   </div>
@@ -490,14 +492,12 @@
 
     <div id="workoutResult">
       <div class="card">
-        <h2><span class="ico ico-purple">📅</span>División semanal</h2>
+        <h2><span class="ico ico-purple">📅</span>División semanal — toca un día para ver su plan</h2>
         <div class="week-grid" id="weekGrid"></div>
+        <div class="tip" style="margin-top:14px"><strong>💡 Toca cualquier día</strong> de la semana para ver sus ejercicios y estiramientos.</div>
       </div>
-      <div class="card">
-        <h2><span class="ico ico-purple">🗒</span>Tabla de ejercicios</h2>
-        <div id="workoutTable"></div>
-      </div>
-      <div class="tip"><strong>Descanso:</strong> 60-90 s para tonificación · 2-3 min para fuerza. Calienta 5 min antes y estira 5 min al final.</div>
+      <!-- Panel del día seleccionado -->
+      <div id="dayPanel" style="display:none"></div>
     </div>
   </div>
 
@@ -677,6 +677,25 @@
     lblEl.textContent = lbl; lblEl.style.color = color;
     document.getElementById('imcAdvice').innerHTML = advice;
 
+    // Gatito motivador para sobrepeso y obesidad
+    var motivEl = document.getElementById('imcMotiv');
+    if (imc >= 25) {
+      var isObese = imc >= 30;
+      var msg = isObese
+        ? '😹 ¡Oye, no te rindas! Los grandes cambios empiezan con un pequeño paso. <strong style="color:#00ff88">¡Tú puedes mejorar, vamos a bajar de peso juntos! 💪</strong>'
+        : '😸 Estás cerca del límite, pero aún a tiempo. <strong style="color:#ff9f00">¡Con un poco de esfuerzo diario lo logramos juntos! 🔥</strong>';
+      motivEl.innerHTML =
+        '<div style="text-align:center;padding:16px;animation:fadeIn .5s ease">' +
+        '<div style="font-size:4rem;animation:bounce 1s ease infinite alternate">🐱</div>' +
+        '<div style="font-size:1.1rem;margin-top:10px;line-height:1.6">' + msg + '</div>' +
+        '<button onclick="document.getElementById(\'tab-workout\').classList.add(\'active\');document.querySelectorAll(\'.tab\').forEach(function(t,i){if(i!==1)t.classList.remove(\'active\')});document.querySelectorAll(\'nav button\').forEach(function(b,i){b.classList.toggle(\'active\',i===1)})" ' +
+        'style="margin-top:14px;background:linear-gradient(135deg,#7000ff,#ff003c);color:#fff;border:none;padding:10px 24px;border-radius:25px;cursor:pointer;font-family:Rajdhani,sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.06em">🏋️ Crear mi plan ahora</button>' +
+        '</div>';
+      motivEl.style.display = 'block';
+    } else {
+      motivEl.style.display = 'none';
+    }
+
     var pct = Math.min(100, Math.max(0, ((imc - 15) / 25) * 100));
     document.getElementById('imcPtr').style.left = 'calc(' + pct + '% - 2px)';
 
@@ -832,84 +851,90 @@
     var rest = goal==='gain'?'90-120 s':'60 s';
     var n = level==='beg'?2:3;
 
-    // Semana visual
+    // Semana visual — clickeable
+    var planByDay = {}; // guardamos el plan de cada día
     var grid = '';
     for (var i = 0; i < 7; i++) {
       var d = splitDays[i] || 'Descanso 😴';
-      var cls = (!splitDays[i]) ? 'day-box day-rest' : 'day-box';
-      grid += '<div class="' + cls + '" onclick="scrollToDay(\'day-' + i + '\')" style="cursor:pointer">' +
+      var isRest = !splitDays[i];
+      var cls = isRest ? 'day-box day-rest' : 'day-box';
+      grid += '<div class="' + cls + '" ' + (!isRest ? 'onclick="showDay(' + i + ')" style="cursor:pointer;transition:transform .2s" onmouseenter="this.style.transform=\'translateY(-4px)\'" onmouseleave="this.style.transform=\'\'"' : '') + '>' +
         '<div class="day-name">' + DAYS7[i] + '</div>' +
         '<div class="day-muscle">' + d + '</div>' +
+        (!isRest ? '<div style="font-size:.65rem;color:var(--neon3);margin-top:4px">👆 ver plan</div>' : '') +
         '</div>';
     }
     document.getElementById('weekGrid').innerHTML = grid;
 
-    // Plan por día detallado
-    var html = '';
+    // Pre-generar HTML de cada día
     splitDays.forEach(function(day, di) {
       var muscles = MMAP[day] || ['core'];
       var dayColor = ['#ff003c','#7000ff','#00e5ff','#ff9f00','#00ff88'][di % 5];
-
-      // Estiramientos únicos para este día
-      var stretchSet = {};
-      muscles.forEach(function(m) { stretchSet[m] = true; });
       var stretchHtml = '';
-      Object.keys(stretchSet).forEach(function(m) {
-        if (STRETCH[m]) {
-          stretchHtml += '<div style="margin-bottom:4px;font-size:.82rem;color:#aaaacc">' +
-            STRETCH[m].slice(0,2).map(function(s){ return '<div style="padding:3px 0;border-bottom:1px solid #ffffff08">'+s+'</div>'; }).join('') +
-            '</div>';
+      var seen = {};
+      muscles.forEach(function(m) {
+        if (!seen[m] && STRETCH[m]) {
+          seen[m] = true;
+          STRETCH[m].slice(0,2).forEach(function(s){
+            stretchHtml += '<div style="padding:5px 0;border-bottom:1px solid #ffffff08;font-size:.83rem;color:#aaaacc">' + s + '</div>';
+          });
         }
       });
 
-      html += '<div id="day-' + di + '" style="background:linear-gradient(145deg,#0a0a20,#12102a);border-radius:14px;padding:20px;margin-bottom:18px;border-left:4px solid ' + dayColor + '">';
-      html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">' +
-        '<span style="background:' + dayColor + '33;border:1px solid ' + dayColor + ';color:' + dayColor + ';padding:4px 14px;border-radius:20px;font-family:Orbitron,sans-serif;font-size:.8rem;font-weight:700">' + DAYS7[di] + '</span>' +
-        '<span style="font-size:1rem;font-weight:700;color:#fff">' + day + '</span>' +
-        '</div>';
-
-      // Estiramientos
-      html += '<div style="background:#ffffff06;border-radius:10px;padding:12px 14px;margin-bottom:14px">' +
-        '<div style="font-size:.78rem;color:' + dayColor + ';font-weight:700;letter-spacing:.08em;margin-bottom:8px">🧘 CALENTAMIENTO Y ESTIRAMIENTOS PREVIOS</div>' +
-        stretchHtml + '</div>';
-
-      // Ejercicios con imagen
-      html += '<div style="font-size:.78rem;color:' + dayColor + ';font-weight:700;letter-spacing:.08em;margin-bottom:10px">💪 EJERCICIOS DEL DÍA</div>';
-      html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">';
-
+      var exHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px">';
       muscles.forEach(function(m) {
         var exList = (EX[equip]&&EX[equip][m]) ? EX[equip][m] : EX.gym[m];
         exList.slice(0, n).forEach(function(exName) {
           var info = EX_DATA[exName] || {img:'', desc:'Realiza el movimiento de forma controlada.'};
-          html += '<div style="background:#0d0d22;border-radius:12px;overflow:hidden;border:1px solid #ffffff0d">';
-          if (info.img) {
-            html += '<div style="width:100%;height:140px;overflow:hidden;background:#07070f">' +
-              '<img src="' + info.img + '" alt="' + exName + '" style="width:100%;height:100%;object-fit:cover;opacity:.85" onerror="this.parentElement.innerHTML=\'<div style=\\\"display:flex;align-items:center;justify-content:center;height:100%;color:#7777aa;font-size:2.5rem\\\">🏋️</div>\'">' +
-              '</div>';
-          }
-          html += '<div style="padding:12px">' +
-            '<div style="font-weight:700;color:#fff;font-size:.9rem;margin-bottom:4px">' + exName + '</div>' +
+          exHtml += '<div style="background:#0d0d22;border-radius:12px;overflow:hidden;border:1px solid #ffffff0d">';
+          exHtml += '<div style="width:100%;height:130px;background:#07070f;display:flex;align-items:center;justify-content:center;overflow:hidden">' +
+            (info.img ? '<img src="' + info.img + '" alt="' + exName + '" style="width:100%;height:100%;object-fit:cover;opacity:.85" onerror="this.parentElement.innerHTML=\'<span style=\\\"font-size:3rem\\\">🏋️</span>\'">' : '<span style="font-size:3rem">🏋️</span>') +
+            '</div>';
+          exHtml += '<div style="padding:12px">' +
+            '<div style="font-weight:700;color:#fff;font-size:.9rem;margin-bottom:3px">' + exName + '</div>' +
             '<div style="font-size:.75rem;color:#7777aa;margin-bottom:8px">' + info.desc + '</div>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-            '<span style="background:' + dayColor + '22;color:' + dayColor + ';border:1px solid ' + dayColor + '55;padding:2px 10px;border-radius:10px;font-size:.75rem;font-weight:600">' + sets + '</span>' +
-            '<span style="background:#ffffff0a;color:#8888aa;padding:2px 10px;border-radius:10px;font-size:.75rem">' + rest + ' descanso</span>' +
-            '<span style="background:#ffffff0a;color:#8888aa;padding:2px 10px;border-radius:10px;font-size:.75rem">' + m + '</span>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+            '<span style="background:' + dayColor + '22;color:' + dayColor + ';border:1px solid ' + dayColor + '55;padding:2px 9px;border-radius:10px;font-size:.74rem;font-weight:600">' + sets + '</span>' +
+            '<span style="background:#ffffff0a;color:#8888aa;padding:2px 9px;border-radius:10px;font-size:.74rem">' + rest + '</span>' +
+            '<span style="background:#ffffff0a;color:#8888aa;padding:2px 9px;border-radius:10px;font-size:.74rem">' + m + '</span>' +
             '</div></div></div>';
         });
       });
+      exHtml += '</div>';
 
-      html += '</div></div>';
+      planByDay[di] = { day: day, color: dayColor, stretch: stretchHtml, ex: exHtml };
     });
 
-    document.getElementById('workoutTable').innerHTML = html;
+    // Función global para mostrar día
+    window.showDay = function(i) {
+      var p = planByDay[i];
+      if (!p) return;
+      var html = '<div class="card" style="border-left:4px solid ' + p.color + ';animation:fadeIn .3s ease">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">' +
+        '<h2 style="margin:0"><span style="background:' + p.color + '33;border:1px solid ' + p.color + ';color:' + p.color + ';padding:4px 16px;border-radius:20px;font-family:Orbitron,sans-serif;font-size:.8rem">' + DAYS7[i] + '</span> <span style="color:#fff;font-size:1rem">' + p.day + '</span></h2>' +
+        '<button onclick="document.getElementById(\'dayPanel\').style.display=\'none\'" style="background:#ffffff12;border:1px solid #ffffff20;color:#aaa;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.82rem">✕ Cerrar</button>' +
+        '</div>' +
+        '<div style="background:#ffffff06;border-radius:10px;padding:12px 14px;margin-bottom:4px">' +
+        '<div style="font-size:.78rem;color:' + p.color + ';font-weight:700;letter-spacing:.08em;margin-bottom:8px">🧘 CALENTAMIENTO Y ESTIRAMIENTOS PREVIOS</div>' +
+        p.stretch + '</div>' +
+        '<div style="font-size:.78rem;color:' + p.color + ';font-weight:700;letter-spacing:.08em;margin:14px 0 4px">💪 EJERCICIOS DEL DÍA</div>' +
+        p.ex +
+        '<div class="tip" style="margin-top:14px"><strong>Descanso:</strong> ' + rest + ' entre series · Calienta 5 min antes · Estira 5 min al final.</div>' +
+        '</div>';
+      var panel = document.getElementById('dayPanel');
+      panel.innerHTML = html;
+      panel.style.display = 'block';
+      setTimeout(function(){ panel.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+
+      // Marcar día activo en la grilla
+      document.querySelectorAll('.day-box').forEach(function(b,idx){
+        b.style.borderColor = idx===i ? planByDay[i].color : '';
+        b.style.boxShadow   = idx===i ? '0 0 14px ' + planByDay[i].color + '66' : '';
+      });
+    };
+
     document.getElementById('workoutResult').style.display = 'block';
     setTimeout(function(){ document.getElementById('workoutResult').scrollIntoView({behavior:'smooth'}); }, 100);
-  }
-
-  function scrollToDay(id) {
-    var el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-  }
 
   /* ── Nutrición ── */
   document.getElementById('btnNutrition').addEventListener('click', calcNutrition);
