@@ -1,1 +1,919 @@
-C:\Users\pinch\.kiro\crew\workspace-member-mate\pf-fit-cuacua\index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PF FIT CUACUA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07070f;
+      --card: #0e0e1e;
+      --card2: #12122a;
+      --neon1: #ff003c;
+      --neon2: #7000ff;
+      --neon3: #00e5ff;
+      --neon4: #ff9f00;
+      --green: #00ff88;
+      --text: #f0f0ff;
+      --muted: #7777aa;
+      --radius: 14px;
+    }
+
+    /* ═══ FONDO ANIMADO ═══ */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 10% 20%, #7000ff22 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 90% 80%, #ff003c22 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%, #00e5ff11 0%, transparent 70%);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes bgPulse {
+      0%   { opacity: .6; }
+      100% { opacity: 1; }
+    }
+
+    /* Partículas decorativas */
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .p { position: absolute; border-radius: 50%; animation: float linear infinite; }
+    @keyframes float {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: .8; }
+      90%  { opacity: .4; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ═══ HEADER ═══ */
+    header {
+      position: relative; z-index: 10;
+      padding: 0;
+      border-bottom: 2px solid transparent;
+      background: linear-gradient(135deg, #0a0020 0%, #1a0030 40%, #00001a 100%);
+    }
+    header::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--neon2), var(--neon1), var(--neon3), var(--neon4), var(--neon2));
+      background-size: 300% 100%;
+      animation: rainbow 4s linear infinite;
+    }
+    @keyframes rainbow { 0%{background-position:0%} 100%{background-position:300%} }
+
+    .header-inner {
+      max-width: 980px; margin: 0 auto;
+      padding: 24px 24px 20px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .logo-box {
+      width: 70px; height: 70px; border-radius: 18px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--neon2), var(--neon1));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 0 24px #7000ff88, 0 0 60px #ff003c44;
+      animation: logoPulse 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes logoPulse {
+      from { box-shadow: 0 0 20px #7000ff88, 0 0 50px #ff003c44; }
+      to   { box-shadow: 0 0 40px #7000ffcc, 0 0 90px #ff003c88; }
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.9rem; font-weight: 900;
+      background: linear-gradient(90deg, #fff 0%, var(--neon3) 50%, var(--neon1) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: .08em;
+      text-shadow: none;
+    }
+    header p {
+      font-size: .9rem; color: var(--muted); margin-top: 4px;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .header-stats {
+      margin-left: auto; display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .hstat {
+      text-align: center; padding: 10px 18px; border-radius: 12px;
+      background: #ffffff08; border: 1px solid #ffffff15;
+      backdrop-filter: blur(4px);
+    }
+    .hstat .hn { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--neon3); }
+    .hstat .hl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; gap: 6px; padding: 10px 24px;
+      background: rgba(10,10,20,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #ffffff0a;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav button {
+      position: relative; overflow: hidden;
+      background: #ffffff08; border: 1px solid #ffffff18;
+      color: var(--muted); padding: 10px 22px; border-radius: 25px;
+      cursor: pointer; font-family: 'Rajdhani', sans-serif;
+      font-size: .95rem; font-weight: 600; letter-spacing: .05em;
+      transition: all .25s;
+    }
+    nav button::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--neon2), var(--neon1));
+      opacity: 0; transition: opacity .25s;
+    }
+    nav button span { position: relative; z-index: 1; }
+    nav button:hover::before, nav button.active::before { opacity: 1; }
+    nav button:hover, nav button.active {
+      color: #fff; border-color: transparent;
+      box-shadow: 0 0 20px #7000ff66;
+      transform: translateY(-1px);
+    }
+
+    /* ═══ MAIN ═══ */
+    main { position: relative; z-index: 5; max-width: 960px; margin: 0 auto; padding: 28px 16px; }
+    .tab { display: none; animation: fadeIn .3s ease; }
+    .tab.active { display: block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ═══ CARDS ═══ */
+    .card {
+      background: linear-gradient(145deg, #0e0e22, #12122e);
+      border-radius: var(--radius); padding: 26px; margin-bottom: 22px;
+      border: 1px solid #ffffff0d;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--neon2), var(--neon1), var(--neon3));
+    }
+    .card h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .95rem; font-weight: 700;
+      color: #fff; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+      letter-spacing: .06em;
+    }
+    .card h2 .ico {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .ico-red   { background: linear-gradient(135deg,#ff003c,#ff7c00); box-shadow: 0 0 14px #ff003c88; }
+    .ico-purple{ background: linear-gradient(135deg,#7000ff,#00e5ff); box-shadow: 0 0 14px #7000ff88; }
+    .ico-green { background: linear-gradient(135deg,#00ff88,#00e5ff); box-shadow: 0 0 14px #00ff8888; }
+    .ico-gold  { background: linear-gradient(135deg,#ff9f00,#ff003c); box-shadow: 0 0 14px #ff9f0088; }
+
+    /* ═══ FORMS ═══ */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:520px){ .grid2{grid-template-columns:1fr} }
+    label { font-size: .78rem; color: var(--muted); display: block; margin-bottom: 5px; letter-spacing: .08em; text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 11px 14px;
+      background: #07071a;
+      border: 1px solid #ffffff18; border-radius: 10px;
+      color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--neon2);
+      box-shadow: 0 0 0 3px #7000ff33;
+    }
+    select option { background: #0e0e22; }
+
+    /* ═══ BUTTONS ═══ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 30px; border-radius: 30px; border: none;
+      cursor: pointer; font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700; letter-spacing: .08em;
+      transition: transform .15s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,.12);
+      opacity: 0; transition: opacity .15s;
+    }
+    .btn:hover::after { opacity: 1; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-p {
+      background: linear-gradient(135deg, var(--neon2), var(--neon1));
+      color: #fff;
+      box-shadow: 0 4px 20px #7000ff55;
+    }
+    .btn-p:hover { box-shadow: 0 6px 30px #7000ff99; }
+    .btn-s {
+      background: linear-gradient(135deg, #00e5ff44, #7000ff44);
+      color: var(--neon3); border: 1px solid var(--neon3);
+      margin-left: 10px;
+    }
+    .btn-sm { padding: 8px 18px; font-size: .88rem; }
+    .mt { margin-top: 18px; }
+
+    /* ═══ IMC RESULT ═══ */
+    .result-box {
+      background: linear-gradient(135deg, #0a0a24, #150520);
+      border-radius: var(--radius); padding: 24px; margin-top: 18px;
+      border: 1px solid #ffffff10;
+      position: relative; overflow: hidden;
+    }
+    .result-box::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, #7000ff15, transparent 70%);
+    }
+    .imc-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--neon3), var(--neon1));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      position: relative;
+    }
+    .imc-lbl { font-size: 1.3rem; font-weight: 700; margin-top: 6px; letter-spacing: .05em; }
+    .imc-bar {
+      height: 16px; border-radius: 8px; margin: 18px 0 10px; position: relative;
+      background: linear-gradient(to right, #3498db 0%, #00ff88 30%, #ff9f00 60%, #ff003c 100%);
+      box-shadow: 0 0 20px #00ff8844;
+    }
+    .imc-ptr {
+      position: absolute; top: -8px; width: 5px; height: 32px;
+      background: #fff; border-radius: 3px;
+      box-shadow: 0 0 12px #fff, 0 0 24px var(--neon3);
+      transition: left .5s cubic-bezier(.34,1.56,.64,1);
+      left: 0;
+    }
+    .cats { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+    hr { border: none; border-top: 1px solid #ffffff0d; margin: 14px 0; }
+
+    /* ═══ STAT CHIPS ═══ */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .chip {
+      padding: 8px 16px; border-radius: 20px; font-size: .82rem; font-weight: 600;
+      border: 1px solid;
+    }
+    .chip-cyan  { background: #00e5ff18; border-color: var(--neon3); color: var(--neon3); }
+    .chip-purple{ background: #7000ff18; border-color: var(--neon2); color: #b87fff; }
+    .chip-red   { background: #ff003c18; border-color: var(--neon1); color: #ff6680; }
+    .chip-gold  { background: #ff9f0018; border-color: var(--neon4); color: var(--neon4); }
+
+    /* ═══ WORKOUT TABLE ═══ */
+    .plan-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .plan-table thead { position: sticky; top: 56px; }
+    .plan-table th {
+      background: linear-gradient(135deg, #1a003a, #00001a);
+      color: var(--neon3); padding: 12px 14px; text-align: left;
+      font-family: 'Orbitron', sans-serif; font-size: .72rem; letter-spacing: .08em;
+      border-bottom: 1px solid var(--neon2);
+    }
+    .plan-table td { padding: 10px 14px; border-bottom: 1px solid #ffffff06; }
+    .plan-table tr:hover td { background: #ffffff05; }
+    .badge {
+      display: inline-block; padding: 3px 12px; border-radius: 12px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .bg { background: #00ff8818; color: var(--green); border: 1px solid var(--green); }
+    .by { background: #ff9f0018; color: var(--neon4); border: 1px solid var(--neon4); }
+
+    /* ═══ SEMANA ═══ */
+    .week-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; margin-top: 14px; }
+    .day-box {
+      background: linear-gradient(145deg, #0e0e22, #18082a);
+      border: 1px solid #ffffff10; border-radius: 10px;
+      padding: 10px 4px; text-align: center;
+      transition: transform .2s, border-color .2s;
+    }
+    .day-box:hover { transform: translateY(-3px); border-color: var(--neon2); }
+    .day-name { color: var(--muted); font-size: .7rem; margin-bottom: 5px; text-transform: uppercase; }
+    .day-muscle { color: var(--neon3); font-weight: 700; font-size: .78rem; line-height: 1.3; }
+    .day-rest .day-muscle { color: var(--muted); }
+
+    /* ═══ MACROS ═══ */
+    .macro-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+    .macro-card {
+      flex: 1; min-width: 110px; border-radius: 14px; padding: 18px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .mc-p { background: linear-gradient(145deg,#001a3a,#000d22); border: 1px solid var(--blue); }
+    .mc-c { background: linear-gradient(145deg,#001a0d,#00120a); border: 1px solid var(--green); }
+    .mc-f { background: linear-gradient(145deg,#1a0f00,#120a00); border: 1px solid var(--neon4); }
+    .macro-card .val { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 700; }
+    .macro-card .lbl { font-size: .72rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .08em; }
+    .mc-p .val { color: #3498db; } .mc-c .val { color: var(--green); } .mc-f .val { color: var(--neon4); }
+
+    /* Total kcal */
+    .kcal-big {
+      font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--neon4), var(--neon1));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ═══ MEAL BLOCKS ═══ */
+    .meal-block {
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 12px;
+      position: relative; overflow: hidden;
+    }
+    .meal-block::before { content:''; position:absolute; left:0;top:0;bottom:0; width:4px; }
+    .mb1 { background:#1a0010; } .mb1::before{ background:var(--neon1); }
+    .mb2 { background:#0d0a1a; } .mb2::before{ background:var(--neon2); }
+    .mb3 { background:#001a10; } .mb3::before{ background:var(--green); }
+    .mb4 { background:#0a0d1a; } .mb4::before{ background:var(--neon3); }
+    .mb5 { background:#1a0a00; } .mb5::before{ background:var(--neon4); }
+    .meal-block h4 { font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .meal-block li { font-size: .83rem; color: var(--muted); padding: 4px 0; list-style: none; border-bottom: 1px solid #ffffff06; }
+    .meal-block li:last-child { border: none; }
+
+    /* ═══ SEGUIMIENTO ═══ */
+    .log-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+    .log-row > div { flex: 1; min-width: 100px; }
+    .h-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(90deg,#0e0e22,#12122a);
+      border: 1px solid #ffffff08;
+      padding: 11px 16px; border-radius: 10px; margin-bottom: 8px;
+      font-size: .88rem; transition: border-color .2s;
+    }
+    .h-row:hover { border-color: #ffffff18; }
+    .h-del { cursor: pointer; color: var(--neon1); font-size: .82rem; opacity: .7; }
+    .h-del:hover { opacity: 1; }
+    canvas { margin-top: 18px; width: 100% !important; }
+
+    /* ═══ TIP ═══ */
+    .tip {
+      background: linear-gradient(135deg,#0a0020,#001520);
+      border-left: 3px solid var(--neon3);
+      padding: 12px 16px; border-radius: 0 10px 10px 0;
+      font-size: .84rem; color: var(--muted); margin-top: 12px;
+    }
+    .tip strong { color: var(--neon3); }
+
+    /* ═══ SECTION DIVIDER ═══ */
+    .sec-title {
+      font-family: 'Orbitron', sans-serif; font-size: .75rem;
+      color: var(--muted); letter-spacing: .15em; text-transform: uppercase;
+      margin: 24px 0 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .sec-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,#ffffff18,transparent); }
+
+    /* ═══ GLOW LINES ═══ */
+    .glow-line {
+      height: 1px; margin: 20px 0;
+      background: linear-gradient(90deg,transparent,var(--neon2),transparent);
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--neon2); border-radius: 3px; }
+
+    #workoutResult, #nutritionResult { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- Partículas -->
+<div class="particles" id="particles"></div>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-box">🏋️</div>
+    <div>
+      <h1>PF FIT CUACUA</h1>
+      <p>Tu plataforma de fitness inteligente</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><div class="hn">IMC</div><div class="hl">Calculadora</div></div>
+      <div class="hstat"><div class="hn">💪</div><div class="hl">Entrenamiento</div></div>
+      <div class="hstat"><div class="hn">🥗</div><div class="hl">Nutrición</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <button class="active" data-tab="tab-imc"><span>📏 IMC</span></button>
+  <button data-tab="tab-workout"><span>💪 Entrenamiento</span></button>
+  <button data-tab="tab-nutrition"><span>🥗 Nutrición</span></button>
+  <button data-tab="tab-tracking"><span>📊 Seguimiento</span></button>
+</nav>
+
+<main>
+
+  <!-- ═══ TAB IMC ═══ -->
+  <div id="tab-imc" class="tab active">
+    <div class="card">
+      <h2><span class="ico ico-red">📏</span>Calculadora de Índice de Masa Corporal</h2>
+      <div class="grid2">
+        <div><label>⚖️ Peso (kg)</label><input type="number" id="weight" placeholder="70" min="20" max="300"></div>
+        <div><label>📐 Altura (cm)</label><input type="number" id="height" placeholder="175" min="100" max="250"></div>
+        <div><label>🎂 Edad</label><input type="number" id="age" placeholder="25" min="10" max="100"></div>
+        <div><label>⚧ Sexo</label>
+          <select id="sex"><option value="m">Masculino</option><option value="f">Femenino</option></select>
+        </div>
+      </div>
+      <div class="mt">
+        <button class="btn btn-p" id="btnIMC">⚡ Calcular IMC</button>
+      </div>
+
+      <div id="imcResult" class="result-box" style="display:none">
+        <div class="imc-num" id="imcValue">—</div>
+        <div class="imc-lbl" id="imcLabel">—</div>
+        <div class="imc-bar"><div class="imc-ptr" id="imcPtr"></div></div>
+        <div class="cats">
+          <span>🔵 Bajo<br>&lt;18.5</span>
+          <span>🟢 Normal<br>18.5–24.9</span>
+          <span>🟡 Sobrepeso<br>25–29.9</span>
+          <span>🔴 Obesidad<br>≥30</span>
+        </div>
+        <div class="glow-line"></div>
+        <div id="imcAdvice" style="font-size:.88rem;color:var(--muted);line-height:1.6"></div>
+        <div id="imcRange" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></div>
+        <div class="chips" id="imcChips"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB ENTRENAMIENTO ═══ -->
+  <div id="tab-workout" class="tab">
+    <div class="card">
+      <h2><span class="ico ico-purple">💪</span>Generador de Plan de Entrenamiento</h2>
+      <div class="grid2">
+        <div><label>🎯 Objetivo</label>
+          <select id="wGoal">
+            <option value="loss">🔥 Bajar de peso</option>
+            <option value="gain">💪 Ganar músculo</option>
+            <option value="maintain">⚖️ Mantener / Tonificar</option>
+          </select>
+        </div>
+        <div><label>📊 Nivel</label>
+          <select id="wLevel">
+            <option value="beg">🌱 Principiante</option>
+            <option value="int">⚡ Intermedio</option>
+            <option value="adv">🔥 Avanzado</option>
+          </select>
+        </div>
+        <div><label>📅 Días por semana</label>
+          <select id="wDays">
+            <option value="3">3 días</option>
+            <option value="4">4 días</option>
+            <option value="5">5 días</option>
+          </select>
+        </div>
+        <div><label>🏋️ Equipo disponible</label>
+          <select id="wEquip">
+            <option value="gym">🏢 Gimnasio completo</option>
+            <option value="home">🏠 Casa (sin equipo)</option>
+            <option value="dumbbells">🔵 Mancuernas</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt">
+        <button class="btn btn-p" id="btnWorkout">⚡ Generar plan</button>
+      </div>
+    </div>
+
+    <div id="workoutResult">
+      <div class="card">
+        <h2><span class="ico ico-purple">📅</span>División semanal</h2>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+      <div class="card">
+        <h2><span class="ico ico-purple">🗒</span>Tabla de ejercicios</h2>
+        <div id="workoutTable"></div>
+      </div>
+      <div class="tip"><strong>Descanso:</strong> 60-90 s para tonificación · 2-3 min para fuerza. Calienta 5 min antes y estira 5 min al final.</div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB NUTRICIÓN ═══ -->
+  <div id="tab-nutrition" class="tab">
+    <div class="card">
+      <h2><span class="ico ico-green">🥗</span>Plan de Nutrición Personalizado</h2>
+      <div class="grid2">
+        <div><label>⚖️ Peso (kg)</label><input type="number" id="nWeight" placeholder="70"></div>
+        <div><label>📐 Altura (cm)</label><input type="number" id="nHeight" placeholder="175"></div>
+        <div><label>🎂 Edad</label><input type="number" id="nAge" placeholder="25"></div>
+        <div><label>⚧ Sexo</label>
+          <select id="nSex"><option value="m">Masculino</option><option value="f">Femenino</option></select>
+        </div>
+        <div><label>🏃 Nivel de actividad</label>
+          <select id="nActivity">
+            <option value="1.2">😴 Sedentario</option>
+            <option value="1.375">🚶 Ligero (1-3 días/sem)</option>
+            <option value="1.55" selected>🏃 Moderado (3-5 días/sem)</option>
+            <option value="1.725">🔥 Activo (6-7 días/sem)</option>
+            <option value="1.9">⚡ Muy activo (2x/día)</option>
+          </select>
+        </div>
+        <div><label>🎯 Objetivo</label>
+          <select id="nGoal">
+            <option value="loss">🔥 Bajar de peso (−500 kcal)</option>
+            <option value="maintain">⚖️ Mantener</option>
+            <option value="gain">💪 Ganar músculo (+300 kcal)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt">
+        <button class="btn btn-p" id="btnNutrition">⚡ Calcular plan</button>
+      </div>
+    </div>
+
+    <div id="nutritionResult">
+      <div class="card">
+        <h2><span class="ico ico-gold">🔥</span>Calorías y Macronutrientes</h2>
+        <div style="text-align:center;padding:10px 0">
+          <span class="kcal-big" id="totalKcal">—</span>
+          <span style="color:var(--muted);font-size:1rem;font-weight:600"> kcal / día</span>
+        </div>
+        <div class="macro-row">
+          <div class="macro-card mc-p"><div class="val" id="macroP">—</div><div class="lbl">Proteína (g)</div></div>
+          <div class="macro-card mc-c"><div class="val" id="macroC">—</div><div class="lbl">Carbos (g)</div></div>
+          <div class="macro-card mc-f"><div class="val" id="macroF">—</div><div class="lbl">Grasas (g)</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="ico ico-green">🍽</span>Plan de Comidas Diario</h2>
+        <div id="mealPlan"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB SEGUIMIENTO ═══ -->
+  <div id="tab-tracking" class="tab">
+    <div class="card">
+      <h2><span class="ico ico-gold">📊</span>Registro de Progreso</h2>
+      <div class="log-row">
+        <div><label>📅 Fecha</label><input type="date" id="logDate"></div>
+        <div><label>⚖️ Peso (kg)</label><input type="number" id="logWeight" placeholder="70.5" step="0.1"></div>
+        <div><label>📐 Altura (cm)</label><input type="number" id="logHeight" placeholder="175"></div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn btn-p btn-sm" id="btnLog">+ Registrar</button>
+        </div>
+      </div>
+      <div class="tip"><strong>Tip:</strong> Registra tu peso en ayunas, siempre a la misma hora para mayor precisión.</div>
+      <canvas id="progressChart" height="200"></canvas>
+      <div id="historyList" class="mt"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+  footer {
+    position: relative; z-index: 10;
+    text-align: center; padding: 24px 16px 32px;
+    border-top: 1px solid #ffffff0d;
+    background: linear-gradient(180deg, transparent, #07070f);
+  }
+  .ig-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 28px; border-radius: 30px; text-decoration: none;
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    color: #fff; font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: .06em;
+    box-shadow: 0 4px 24px #fd1d1d55;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .ig-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px #fd1d1d88;
+  }
+  .ig-btn .ig-icon { font-size: 1.3rem; }
+  footer p {
+    margin-top: 12px; font-size: .78rem;
+    color: var(--muted); letter-spacing: .08em;
+  }
+</style>
+<script>
+(function () {
+  'use strict';
+
+  /* ── Partículas ── */
+  (function spawnParticles() {
+    var container = document.getElementById('particles');
+    var colors = ['#7000ff','#ff003c','#00e5ff','#ff9f00','#00ff88'];
+    for (var i = 0; i < 25; i++) {
+      (function(i) {
+        setTimeout(function() {
+          var p = document.createElement('div');
+          p.className = 'p';
+          var size = Math.random() * 5 + 2;
+          p.style.cssText = [
+            'width:' + size + 'px',
+            'height:' + size + 'px',
+            'left:' + (Math.random() * 100) + '%',
+            'background:' + colors[Math.floor(Math.random() * colors.length)],
+            'animation-duration:' + (Math.random() * 15 + 10) + 's',
+            'animation-delay:' + (Math.random() * 10) + 's',
+            'opacity:0.6'
+          ].join(';');
+          container.appendChild(p);
+        }, i * 200);
+      })(i);
+    }
+  })();
+
+  /* ── Tabs ── */
+  document.querySelectorAll('nav button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var tabId = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'tab-tracking') { setTimeout(renderChart, 50); }
+    });
+  });
+
+  /* ── IMC ── */
+  document.getElementById('btnIMC').addEventListener('click', calcIMC);
+
+  function calcIMC() {
+    var w   = parseFloat(document.getElementById('weight').value);
+    var hCm = parseFloat(document.getElementById('height').value);
+    var a   = parseFloat(document.getElementById('age').value);
+    var s   = document.getElementById('sex').value;
+    if (!w || !hCm || !a) { alert('Completa todos los campos'); return; }
+
+    var h   = hCm / 100;
+    var imc = Math.round((w / (h * h)) * 10) / 10;
+
+    document.getElementById('imcValue').textContent = imc;
+
+    var lbl, color, advice, chipClass;
+    if (imc < 18.5) {
+      lbl = 'BAJO PESO'; color = '#3498db'; chipClass = 'chip-cyan';
+      advice = '⚠️ Tu peso está por debajo del rango saludable. Considera aumentar tu ingesta calórica con alimentos nutritivos y consultar a un especialista.';
+    } else if (imc < 25) {
+      lbl = 'PESO NORMAL ✓'; color = '#00ff88'; chipClass = 'chip-purple';
+      advice = '✅ ¡Excelente! Tu IMC está en el rango óptimo. Mantén tus hábitos de alimentación y actividad física para conservar este resultado.';
+    } else if (imc < 30) {
+      lbl = 'SOBREPESO'; color = '#ff9f00'; chipClass = 'chip-gold';
+      advice = '🔶 Tu peso supera el rango ideal. Un déficit calórico moderado combinado con ejercicio regular te ayudará a alcanzar tu peso óptimo.';
+    } else {
+      lbl = 'OBESIDAD'; color = '#ff003c'; chipClass = 'chip-red';
+      advice = '🔴 Se recomienda consultar con un médico o nutricionista para diseñar un plan personalizado y seguro.';
+    }
+
+    var lblEl = document.getElementById('imcLabel');
+    lblEl.textContent = lbl; lblEl.style.color = color;
+    document.getElementById('imcAdvice').innerHTML = advice;
+
+    var pct = Math.min(100, Math.max(0, ((imc - 15) / 25) * 100));
+    document.getElementById('imcPtr').style.left = 'calc(' + pct + '% - 2px)';
+
+    var lo = (18.5 * h * h).toFixed(1), hi = (24.9 * h * h).toFixed(1);
+    document.getElementById('imcRange').innerHTML =
+      '🎯 Rango de peso ideal para tu altura: <strong style="color:#00e5ff">' + lo + ' – ' + hi + ' kg</strong>';
+
+    document.getElementById('imcChips').innerHTML =
+      '<span class="chip ' + chipClass + '">IMC: ' + imc + '</span>' +
+      '<span class="chip chip-cyan">Altura: ' + hCm + ' cm</span>' +
+      '<span class="chip chip-purple">Peso: ' + w + ' kg</span>' +
+      '<span class="chip chip-gold">Edad: ' + a + ' años</span>';
+
+    document.getElementById('imcResult').style.display = 'block';
+
+    document.getElementById('nWeight').value  = w;
+    document.getElementById('nHeight').value  = hCm;
+    document.getElementById('nAge').value     = a;
+    document.getElementById('nSex').value     = s;
+    document.getElementById('logHeight').value = hCm;
+  }
+
+  /* ── Entrenamiento ── */
+  var EX = {
+    gym: {
+      chest:['Press banca plano','Press inclinado con barra','Aperturas con mancuernas','Cruce de poleas','Fondos en paralelas'],
+      back: ['Jalón al pecho','Remo con barra','Peso muerto','Remo en polea','Pullover con mancuerna'],
+      legs: ['Sentadilla con barra','Prensa de piernas','Extensión cuádriceps','Curl femoral','Pantorrillas de pie'],
+      shoulders:['Press militar','Elevaciones laterales','Vuelos posteriores','Press Arnold','Encogimientos'],
+      arms: ['Curl con barra','Extensión tríceps polea','Curl martillo','Fondos en banco','Curl concentrado'],
+      core: ['Plancha','Crunch en polea','Elevación de piernas','Rueda abdominal','Crunch oblicuo']
+    },
+    home: {
+      chest:['Flexiones normales','Flexiones inclinadas','Flexiones declinadas','Flexiones diamante','Fondos entre sillas'],
+      back: ['Superman','Remo invertido (mesa)','Buenos días','Hiperextensión en suelo','Remo con banda'],
+      legs: ['Sentadilla libre','Zancadas','Sentadilla sumo','Puente de glúteos','Sentadilla búlgara'],
+      shoulders:['Pino asistido','Elevaciones (botellas)','Círculos de brazos','Press con botellas','Encogimientos'],
+      arms: ['Curl con botellas','Extensión de tríceps','Flexiones diamante','Dips en silla','Curl martillo'],
+      core: ['Plancha','Mountain climbers','Crunch','Tijeras','Crunch bicicleta']
+    },
+    dumbbells: {
+      chest:['Press con mancuernas','Aperturas','Press inclinado','Pullover','Flexiones con mancuernas'],
+      back: ['Remo a una mano','Remo bilateral','Buenos días','Superman','Peso muerto rumano'],
+      legs: ['Sentadilla con mancuernas','Zancadas','Puente de glúteos','Sentadilla sumo','PDM rumano'],
+      shoulders:['Press Arnold','Elevaciones laterales','Vuelos posteriores','Encogimientos','Upright row'],
+      arms: ['Curl alternado','Extensión tríceps','Martillo','21s','Curl concentrado'],
+      core: ['Plancha','Crunch con mancuerna','Elevación piernas','Crunch oblicuo','Tijeras']
+    }
+  };
+  var SPLITS = {
+    3:{ loss:['Full body A','Full body B','Full body A'], gain:['Pecho+Espalda','Piernas+Hombros','Brazos+Core'], maintain:['Tren superior','Tren inferior','Full body A'] },
+    4:{ loss:['Full body A','Cardio+Core','Full body B','Cardio+Core'], gain:['Pecho+Tríceps','Espalda+Bíceps','Piernas','Hombros+Core'], maintain:['Pecho+Hombros','Espalda+Brazos','Piernas','Core'] },
+    5:{ loss:['Cardio+Core','Tren superior','Cardio+Core','Tren inferior','Full body A'], gain:['Pecho','Espalda','Piernas','Hombros','Brazos+Core'], maintain:['Pecho+Tríceps','Espalda+Bíceps','Piernas','Hombros+Core','Full body A'] }
+  };
+  var MMAP = {
+    'Full body A':['chest','back','legs'],'Full body B':['shoulders','arms','core'],
+    'Pecho+Espalda':['chest','back'],'Piernas+Hombros':['legs','shoulders'],'Brazos+Core':['arms','core'],
+    'Tren superior':['chest','back','shoulders','arms'],'Tren inferior':['legs','core'],
+    'Pecho+Tríceps':['chest','arms'],'Espalda+Bíceps':['back','arms'],'Piernas':['legs'],
+    'Hombros+Core':['shoulders','core'],'Cardio+Core':['core'],'Pecho+Hombros':['chest','shoulders'],
+    'Espalda+Brazos':['back','arms'],'Core':['core'],'Pecho':['chest'],'Espalda':['back'],'Hombros':['shoulders']
+  };
+  var DAYS7 = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+
+  document.getElementById('btnWorkout').addEventListener('click', genWorkout);
+
+  function genWorkout() {
+    var goal  = document.getElementById('wGoal').value;
+    var level = document.getElementById('wLevel').value;
+    var days  = parseInt(document.getElementById('wDays').value);
+    var equip = document.getElementById('wEquip').value;
+    var splitDays = SPLITS[days][goal];
+    var sets = level==='beg'?'3 × 12':level==='int'?'4 × 10':'5 × 6-8';
+    var rest = goal==='gain'?'90-120 s':'60 s';
+
+    var grid = '';
+    for (var i = 0; i < 7; i++) {
+      var d = splitDays[i] || 'Descanso';
+      var cls = d === 'Descanso' ? 'day-box day-rest' : 'day-box';
+      grid += '<div class="' + cls + '"><div class="day-name">' + DAYS7[i] + '</div><div class="day-muscle">' + d + '</div></div>';
+    }
+    document.getElementById('weekGrid').innerHTML = grid;
+
+    var html = '<table class="plan-table"><thead><tr><th>DÍA</th><th>EJERCICIO</th><th>SERIES</th><th>DESCANSO</th><th>MÚSCULO</th></tr></thead><tbody>';
+    splitDays.forEach(function(day, di) {
+      var muscles = MMAP[day] || ['core'];
+      var cls = di % 2 === 0 ? 'bg' : 'by';
+      muscles.forEach(function(m) {
+        var exList = (EX[equip]&&EX[equip][m]) ? EX[equip][m] : EX.gym[m];
+        exList.slice(0, level==='beg'?2:3).forEach(function(ex) {
+          html += '<tr><td><span class="badge ' + cls + '">' + day + '</span></td><td>' + ex + '</td><td>' + sets + '</td><td>' + rest + '</td><td style="color:var(--muted);font-size:.8rem">' + m + '</td></tr>';
+        });
+      });
+    });
+    html += '</tbody></table>';
+    document.getElementById('workoutTable').innerHTML = html;
+    document.getElementById('workoutResult').style.display = 'block';
+  }
+
+  /* ── Nutrición ── */
+  document.getElementById('btnNutrition').addEventListener('click', calcNutrition);
+
+  function calcNutrition() {
+    var w    = parseFloat(document.getElementById('nWeight').value);
+    var h    = parseFloat(document.getElementById('nHeight').value);
+    var a    = parseFloat(document.getElementById('nAge').value);
+    var s    = document.getElementById('nSex').value;
+    var act  = parseFloat(document.getElementById('nActivity').value);
+    var goal = document.getElementById('nGoal').value;
+    if (!w||!h||!a) { alert('Completa todos los campos'); return; }
+
+    var tmb = s==='m' ? 88.36+13.4*w+4.8*h-5.7*a : 447.6+9.2*w+3.1*h-4.3*a;
+    var kcal = Math.round(tmb * act);
+    if (goal==='loss') kcal -= 500; else if (goal==='gain') kcal += 300;
+
+    var pPct=.30, cPct=.45, fPct=.25;
+    if (goal==='loss') { pPct=.40; cPct=.30; fPct=.30; }
+
+    document.getElementById('totalKcal').textContent = kcal;
+    document.getElementById('macroP').textContent = Math.round(kcal*pPct/4);
+    document.getElementById('macroC').textContent = Math.round(kcal*cPct/4);
+    document.getElementById('macroF').textContent = Math.round(kcal*fPct/9);
+
+    var meals = getMeals(goal, kcal);
+    var mbCls = ['mb1','mb2','mb3','mb4','mb5'];
+    var html = '';
+    meals.forEach(function(m, i) {
+      html += '<div class="meal-block ' + mbCls[i] + '"><h4>' + m.name + ' <span style="color:var(--muted);font-size:.8rem">(~' + m.kcal + ' kcal)</span></h4><ul>';
+      m.foods.forEach(function(f) { html += '<li>• ' + f + '</li>'; });
+      html += '</ul></div>';
+    });
+    document.getElementById('mealPlan').innerHTML = html;
+    document.getElementById('nutritionResult').style.display = 'block';
+  }
+
+  function getMeals(goal, kcal) {
+    var p = { loss:[
+      {name:'🌅 Desayuno',kcal:Math.round(kcal*.25),foods:['Avena con agua (50 g)','2 claras + 1 huevo entero','Fruta fresca (150 g)','Té verde sin azúcar']},
+      {name:'🍎 Snack AM',kcal:Math.round(kcal*.10),foods:['Yogur griego natural (150 g)','Almendras (20 g)']},
+      {name:'🍽 Almuerzo',kcal:Math.round(kcal*.30),foods:['Pechuga de pollo a la plancha (150 g)','Arroz integral (80 g cocido)','Ensalada mixta grande','Aceite de oliva (1 cdta)']},
+      {name:'🍵 Snack PM',kcal:Math.round(kcal*.10),foods:['Manzana mediana','Proteína en polvo (opcional)']},
+      {name:'🌙 Cena',kcal:Math.round(kcal*.25),foods:['Pescado blanco o atún (150 g)','Vegetales al vapor (200 g)','Batata pequeña (80 g)']}
+    ], maintain:[
+      {name:'🌅 Desayuno',kcal:Math.round(kcal*.25),foods:['Avena con leche (60 g)','2 huevos revueltos','Tostada integral','Café con leche']},
+      {name:'🍎 Snack AM',kcal:Math.round(kcal*.10),foods:['Fruta (1 pieza)','Nueces (25 g)']},
+      {name:'🍽 Almuerzo',kcal:Math.round(kcal*.30),foods:['Pollo o carne magra (150 g)','Arroz o pasta (100 g)','Ensalada con aderezo','Pan integral']},
+      {name:'🍵 Snack PM',kcal:Math.round(kcal*.10),foods:['Yogur con granola','Fruta fresca']},
+      {name:'🌙 Cena',kcal:Math.round(kcal*.25),foods:['Pescado o 2 huevos','Legumbres (100 g)','Verduras salteadas','Aceite de oliva (1 cdta)']}
+    ], gain:[
+      {name:'🌅 Desayuno',kcal:Math.round(kcal*.25),foods:['Avena con leche entera (80 g)','3 huevos revueltos','2 tostadas con mantequilla de maní','Jugo natural']},
+      {name:'🍎 Snack AM',kcal:Math.round(kcal*.12),foods:['Batido: leche + banana + proteína','Nueces (30 g)']},
+      {name:'🍽 Almuerzo',kcal:Math.round(kcal*.28),foods:['Carne magra o pollo (200 g)','Arroz o pasta (150 g)','Ensalada con aguacate','Pan integral (2 rebanadas)']},
+      {name:'🍵 Snack PM',kcal:Math.round(kcal*.12),foods:['Yogur griego con miel y granola','Fruta (1 pieza)']},
+      {name:'🌙 Cena',kcal:Math.round(kcal*.23),foods:['Salmón o atún (180 g)','Batata (150 g)','Brócoli al vapor','Aceite de oliva (1 cdta)']}
+    ]};
+    return p[goal] || p.maintain;
+  }
+
+  /* ── Seguimiento ── */
+  var logs = [];
+  try { logs = JSON.parse(localStorage.getItem('pffit_logs')||'[]'); } catch(e) {}
+  var chartInst = null;
+  document.getElementById('logDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('btnLog').addEventListener('click', addLog);
+
+  function addLog() {
+    var date = document.getElementById('logDate').value;
+    var w    = parseFloat(document.getElementById('logWeight').value);
+    var hCm  = parseFloat(document.getElementById('logHeight').value);
+    if (!date||!w) { alert('Ingresa fecha y peso'); return; }
+    var imc = hCm ? Math.round(w/Math.pow(hCm/100,2)*10)/10 : null;
+    logs.push({date:date,weight:w,imc:imc});
+    logs.sort(function(a,b){return a.date.localeCompare(b.date);});
+    try { localStorage.setItem('pffit_logs',JSON.stringify(logs)); } catch(e) {}
+    renderHistory(); renderChart();
+  }
+
+  function delLog(i) {
+    logs.splice(i,1);
+    try { localStorage.setItem('pffit_logs',JSON.stringify(logs)); } catch(e) {}
+    renderHistory(); renderChart();
+  }
+
+  function renderHistory() {
+    var el = document.getElementById('historyList');
+    if (!logs.length) { el.innerHTML='<p style="color:var(--muted);font-size:.85rem">Sin registros aún.</p>'; return; }
+    var html = '';
+    logs.slice().reverse().forEach(function(l,ri) {
+      var idx = logs.length-1-ri;
+      html += '<div class="h-row"><span style="color:var(--muted)">' + l.date + '</span>' +
+        '<span><strong style="color:var(--neon3)">' + l.weight + ' kg</strong>' +
+        (l.imc?' · IMC <strong style="color:var(--neon4)">' + l.imc + '</strong>':'') + '</span>' +
+        '<span class="h-del" data-i="' + idx + '">✕ Eliminar</span></div>';
+    });
+    el.innerHTML = html;
+    el.querySelectorAll('.h-del').forEach(function(b) {
+      b.addEventListener('click', function() { delLog(parseInt(b.getAttribute('data-i'))); });
+    });
+  }
+
+  function renderChart() {
+    var canvas = document.getElementById('progressChart');
+    if (!canvas||typeof Chart==='undefined') return;
+    if (chartInst) { chartInst.destroy(); chartInst=null; }
+    if (!logs.length) return;
+    chartInst = new Chart(canvas.getContext('2d'), {
+      type:'line',
+      data:{
+        labels: logs.map(function(l){return l.date;}),
+        datasets:[{
+          label:'Peso (kg)', data: logs.map(function(l){return l.weight;}),
+          borderColor:'#7000ff', backgroundColor:'rgba(112,0,255,.12)',
+          tension:.4, fill:true, pointBackgroundColor:'#ff003c',
+          pointBorderColor:'#fff', pointRadius:5, pointHoverRadius:8
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{labels:{color:'#f0f0ff',font:{family:'Rajdhani',size:13}}} },
+        scales:{
+          x:{ticks:{color:'#7777aa'},grid:{color:'#ffffff08'}},
+          y:{ticks:{color:'#7777aa'},grid:{color:'#ffffff08'}}
+        }
+      }
+    });
+    canvas.style.height = '220px';
+  }
+
+  renderHistory();
+
+})();
+</script>
+<footer>
+  <a class="ig-btn" href="https://www.instagram.com/_user_bloqued_/?hl=es" target="_blank" rel="noopener noreferrer">
+    <span class="ig-icon">📸</span> Síguenos en Instagram
+  </a>
+  <p>© 2024 PF FIT CUACUA · Creado con 💪 para tu salud</p>
+</footer>
+</body>
+</html>
