@@ -858,7 +858,7 @@
       var d = splitDays[i] || 'Descanso 😴';
       var isRest = !splitDays[i];
       var cls = isRest ? 'day-box day-rest' : 'day-box';
-      grid += '<div class="' + cls + '" ' + (!isRest ? 'onclick="showDay(' + i + ')" style="cursor:pointer;transition:transform .2s" onmouseenter="this.style.transform=\'translateY(-4px)\'" onmouseleave="this.style.transform=\'\'"' : '') + '>' +
+      grid += '<div class="' + cls + '" ' + (!isRest ? 'onclick="showDay(' + i + ')" style="cursor:pointer;transition:transform .2s"' : '') + '>' +
         '<div class="day-name">' + DAYS7[i] + '</div>' +
         '<div class="day-muscle">' + d + '</div>' +
         (!isRest ? '<div style="font-size:.65rem;color:var(--neon3);margin-top:4px">👆 ver plan</div>' : '') +
@@ -912,7 +912,7 @@
       var html = '<div class="card" style="border-left:4px solid ' + p.color + ';animation:fadeIn .3s ease">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">' +
         '<h2 style="margin:0"><span style="background:' + p.color + '33;border:1px solid ' + p.color + ';color:' + p.color + ';padding:4px 16px;border-radius:20px;font-family:Orbitron,sans-serif;font-size:.8rem">' + DAYS7[i] + '</span> <span style="color:#fff;font-size:1rem">' + p.day + '</span></h2>' +
-        '<button onclick="document.getElementById(\'dayPanel\').style.display=\'none\'" style="background:#ffffff12;border:1px solid #ffffff20;color:#aaa;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.82rem">✕ Cerrar</button>' +
+        '<button onclick="closeDayPanel()" style="background:#ffffff12;border:1px solid #ffffff20;color:#aaa;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:Rajdhani,sans-serif;font-size:.82rem">✕ Cerrar</button>' +
         '</div>' +
         '<div style="background:#ffffff06;border-radius:10px;padding:12px 14px;margin-bottom:4px">' +
         '<div style="font-size:.78rem;color:' + p.color + ';font-weight:700;letter-spacing:.08em;margin-bottom:8px">🧘 CALENTAMIENTO Y ESTIRAMIENTOS PREVIOS</div>' +
@@ -1070,6 +1070,13 @@
     document.querySelectorAll('nav button').forEach(function(b){ b.classList.remove('active'); });
     document.getElementById('tab-workout').classList.add('active');
     document.querySelectorAll('nav button')[1].classList.add('active');
+  }
+
+  function closeDayPanel() {
+    document.getElementById('dayPanel').style.display = 'none';
+    document.querySelectorAll('.day-box').forEach(function(b){
+      b.style.borderColor = ''; b.style.boxShadow = '';
+    });
   }
 
   renderHistory();
